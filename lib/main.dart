@@ -1,33 +1,36 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_state_management/provider/counter_provider.dart';
-import 'package:flutter_state_management/provider/password_provider.dart';
-import 'package:flutter_state_management/view/home.dart';
-import 'package:flutter_state_management/view/login.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_state_management/provider/post_provider.dart';
+import 'package:flutter_state_management/riverpod/view/riverpodview.dart';
+import 'package:flutter_state_management/streams/getx/posts_streams_screen.dart';
+import 'package:flutter_state_management/streams/provider/post_stream_provider_page.dart';
+import 'package:flutter_state_management/streams/provider/posts_stream_provider.dart';
+import 'package:flutter_state_management/view/post_page.dart';
 import 'package:provider/provider.dart';
 
-void main() async{
-  WidgetsFlutterBinding.ensureInitialized();
-
+void main() {
   runApp(
-        MultiProvider(providers: [
-          ChangeNotifierProvider(create:(context) => CounterProvider(),),
-          ChangeNotifierProvider(create:(context) => PasswordProvider(),),
-         
+    ProviderScope(
+      child: MultiProvider(
+        providers: [
+          ChangeNotifierProvider(create: (context) => PostProvider()),
+          ChangeNotifierProvider(create: (context) => PostsStreamProvider()),
         ],
-        child: MyApp(),)
-    
-    );
+        child: const MyApp(),
+      ),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
-  const new({super.key});
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: LoginScreen(),
+      title: "Apis Practice Project",
+      home: const PostsStreamsScreen(),
     );
   }
 }

@@ -1,4 +1,4 @@
-package com.example.flutter_state_management
+package posts.app
 
 import io.flutter.embedding.android.FlutterActivity
 
